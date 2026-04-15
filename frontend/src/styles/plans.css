@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════
+   Plan Cards — Metal textures (original palette)
+═══════════════════════════════════════════════════════════ */
+
+.plan-card {
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+.plan-card:hover { transform: translateY(-6px); }
+
+/* ── BRONZE — matte bronze metal ───────────────────────── */
+.card-bronze {
+  background: linear-gradient(135deg,
+    #c8a97e 0%, #b5895a 20%, #d4aa80 40%,
+    #a0714a 60%, #c8a97e 80%, #8b5e3c 100%);
+  border: 2px solid #a0714a;
+  box-shadow: 0 4px 24px rgba(160,113,74,0.3), inset 0 1px 0 rgba(255,220,160,0.3);
+}
+.card-bronze::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    105deg, transparent 0px, transparent 3px,
+    rgba(255,200,120,0.07) 3px, rgba(255,200,120,0.07) 4px
+  );
+  pointer-events: none;
+}
+.card-bronze:hover {
+  box-shadow: 0 10px 36px rgba(160,113,74,0.45), inset 0 1px 0 rgba(255,220,160,0.4);
+}
+.btn-bronze {
+  background: linear-gradient(135deg, #a0714a 0%, #c8a97e 50%, #8b5e3c 100%);
+  border: 1px solid #7a4f2e;
+  color: #fff8f0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 8px rgba(139,94,60,0.4), inset 0 1px 0 rgba(255,200,140,0.3);
+}
+.btn-bronze:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b5895a 0%, #d4aa80 50%, #a0714a 100%);
+  box-shadow: 0 4px 14px rgba(139,94,60,0.55);
+}
+
+/* ── SILVER — brushed silver with cold reflections ─────── */
+.card-silver {
+  background: linear-gradient(135deg,
+    #d8dde4 0%, #b8bfc8 20%, #e8ecf0 40%,
+    #9aa3ae 60%, #d0d5dc 80%, #8890a0 100%);
+  border: 2px solid #9aa3ae;
+  box-shadow: 0 4px 24px rgba(154,163,174,0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+  position: relative; overflow: hidden;
+}
+.card-silver::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    100deg, transparent 0px, transparent 4px,
+    rgba(255,255,255,0.08) 4px, rgba(255,255,255,0.08) 5px
+  );
+  pointer-events: none;
+}
+.card-silver::after {
+  content: '';
+  position: absolute;
+  top: -60%; left: -60%;
+  width: 60%; height: 200%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+.card-silver:hover {
+  box-shadow: 0 10px 36px rgba(154,163,174,0.5), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.btn-silver {
+  background: linear-gradient(135deg, #9aa3ae 0%, #d8dde4 50%, #8890a0 100%);
+  border: 1px solid #7a8390;
+  color: #2a2f38;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+  box-shadow: 0 2px 8px rgba(136,144,160,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.btn-silver:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b8bfc8 0%, #e8ecf0 50%, #9aa3ae 100%);
+  box-shadow: 0 4px 14px rgba(136,144,160,0.55);
+}
+
+/* ── GOLD — polished gold with premium glow ─────────────── */
+.card-gold {
+  background: linear-gradient(135deg,
+    #f5d060 0%, #e8a820 20%, #fce97a 40%,
+    #d4900a 60%, #f5d060 80%, #b8780a 100%);
+  border: 2px solid #d4900a;
+  box-shadow:
+    0 4px 24px rgba(212,144,10,0.4),
+    0 0 50px rgba(252,233,122,0.2),
+    inset 0 1px 0 rgba(255,245,180,0.5);
+  position: relative; overflow: hidden;
+}
+.card-gold::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    110deg, transparent 0px, transparent 2px,
+    rgba(255,240,100,0.1) 2px, rgba(255,240,100,0.1) 3px
+  );
+  pointer-events: none;
+}
+.card-gold::after {
+  content: '';
+  position: absolute;
+  top: -80%; left: -80%;
+  width: 80%; height: 250%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,200,0.28) 50%, transparent 65%);
+  transform: rotate(20deg);
+  animation: goldGleam 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes goldGleam {
+  0%, 100% { left: -80%; opacity: 0; }
+  40% { opacity: 1; }
+  60% { left: 120%; opacity: 0; }
+}
+.card-gold:hover {
+  box-shadow:
+    0 10px 44px rgba(212,144,10,0.55),
+    0 0 70px rgba(252,233,122,0.35),
+    inset 0 1px 0 rgba(255,245,180,0.6);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #d4900a 0%, #f5d060 40%, #fce97a 60%, #b8780a 100%);
+  border: 1px solid #a06808;
+  color: #3d2200;
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgba(255,240,150,0.6);
+  box-shadow: 0 2px 12px rgba(212,144,10,0.5), inset 0 1px 0 rgba(255,245,180,0.5);
+  position: relative; overflow: hidden;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,200,0.4), transparent);
+  animation: btnGleam 2.5s ease-in-out infinite;
+}
+@keyframes btnGleam {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e8a820 0%, #fce97a 50%, #d4900a 100%);
+  box-shadow: 0 4px 18px rgba(212,144,10,0.65);
+}
+
+/* ── Shared button ──────────────────────────────────────── */
+.plan-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+.plan-btn:disabled { opacity: 0.55; cursor: not-allowed; }

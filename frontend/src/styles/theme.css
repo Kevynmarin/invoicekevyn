@@ -1,0 +1,292 @@
+/* ── Davivienda Design System ─────────────────────────────── */
+:root {
+  --red:        #ED1C24;
+  --red-dark:   #C4151B;
+  --red-light:  #FFF0F0;
+  --charcoal:   #333333;
+  --gray-soft:  #666666;
+  --bg:         #F4F4F7;
+  --border:     #E1E1E5;
+  --white:      #FFFFFF;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10);
+  --radius:     10px;
+  --radius-lg:  16px;
+}
+
+/* ── Reset / base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--charcoal);
+  font-family: 'Nunito', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.dv-navbar {
+  background: var(--white);
+  border-bottom: 3px solid var(--red);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.dv-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.dv-navbar-brand span {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  font-style: italic;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.dv-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.dv-btn-primary {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(237,28,36,0.3);
+}
+.dv-btn-primary:hover:not(:disabled) {
+  background: var(--red-dark);
+  box-shadow: 0 4px 12px rgba(237,28,36,0.4);
+  transform: translateY(-1px);
+}
+
+.dv-btn-secondary {
+  background: var(--white);
+  color: var(--charcoal);
+  border: 1.5px solid var(--border);
+}
+.dv-btn-secondary:hover:not(:disabled) {
+  border-color: #bbb;
+  background: var(--bg);
+}
+
+.dv-btn-danger {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1.5px solid #f5c0c2;
+}
+.dv-btn-danger:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--white);
+}
+
+.dv-btn-ghost {
+  background: transparent;
+  color: var(--gray-soft);
+  border: none;
+  padding: 6px 12px;
+}
+.dv-btn-ghost:hover:not(:disabled) { color: var(--red); }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.dv-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.dv-card-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dv-card-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.dv-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.dv-table thead tr {
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+}
+.dv-table thead th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gray-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.dv-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.dv-table tbody tr:last-child { border-bottom: none; }
+.dv-table tbody tr:hover { background: #fafafa; }
+.dv-table tbody td { padding: 12px 16px; color: var(--charcoal); }
+
+/* ── Badges ───────────────────────────────────────────────── */
+.dv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.dv-badge-active   { background: #e6f9f0; color: #0a7a45; border: 1px solid #b3e8cf; }
+.dv-badge-pending  { background: #fff8e6; color: #a06000; border: 1px solid #fde68a; }
+.dv-badge-expired  { background: var(--red-light); color: var(--red); border: 1px solid #f5c0c2; }
+.dv-badge-cancelled{ background: #f4f4f7; color: var(--gray-soft); border: 1px solid var(--border); }
+.dv-badge-paid     { background: #e6f9f0; color: #0a7a45; border: 1px solid #b3e8cf; }
+.dv-badge-void     { background: #f4f4f7; color: var(--gray-soft); border: 1px solid var(--border); }
+
+/* ── Alerts ───────────────────────────────────────────────── */
+.dv-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dv-alert-error   { background: var(--red-light); color: var(--red); border: 1px solid #f5c0c2; }
+.dv-alert-success { background: #e6f9f0; color: #0a7a45; border: 1px solid #b3e8cf; }
+.dv-alert-info    { background: #e8f0fe; color: #1a56db; border: 1px solid #c3d9fd; }
+.dv-alert-warning { background: #fff8e6; color: #a06000; border: 1px solid #fde68a; }
+
+/* ── Form inputs ──────────────────────────────────────────── */
+.dv-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 0.875rem;
+  color: var(--charcoal);
+  background: var(--white);
+  transition: border-color 0.15s;
+  outline: none;
+}
+.dv-input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(237,28,36,0.1); }
+.dv-input::placeholder { color: #aaa; }
+.dv-label { font-size: 0.8rem; font-weight: 600; color: var(--charcoal); margin-bottom: 4px; display: block; }
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+.dv-sidebar {
+  width: 220px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dv-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-soft);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.dv-sidebar-link:hover { background: var(--red-light); color: var(--red); }
+.dv-sidebar-link.active { background: var(--red-light); color: var(--red); font-weight: 700; }
+
+/* ── Metric card ──────────────────────────────────────────── */
+.dv-metric {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.dv-metric-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.dv-metric-icon-red    { background: var(--red-light); }
+.dv-metric-icon-green  { background: #e6f9f0; }
+.dv-metric-icon-yellow { background: #fff8e6; }
+.dv-metric-icon-blue   { background: #e8f0fe; }
+.dv-metric-value { font-size: 1.75rem; font-weight: 800; color: var(--charcoal); line-height: 1; }
+.dv-metric-label { font-size: 0.78rem; color: var(--gray-soft); margin-top: 2px; }
+
+/* ── Page layout ──────────────────────────────────────────── */
+.dv-page { min-height: 100vh; background: var(--bg); }
+.dv-content { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.dv-page-title { font-size: 1.5rem; font-weight: 800; color: var(--charcoal); margin: 0; }
+.dv-page-sub   { font-size: 0.875rem; color: var(--gray-soft); margin: 0; }
+
+/* ── Modal ────────────────────────────────────────────────── */
+.dv-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200; padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+.dv-modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%; max-width: 480px;
+  padding: 1.75rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.dv-modal-title { font-size: 1.1rem; font-weight: 800; color: var(--charcoal); margin: 0; }
+
+/* ── Divider ──────────────────────────────────────────────── */
+.dv-divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
+
+/* ── Select ───────────────────────────────────────────────── */
+.dv-select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 0.875rem;
+  color: var(--charcoal);
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+}
+.dv-select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(237,28,36,0.1); }
